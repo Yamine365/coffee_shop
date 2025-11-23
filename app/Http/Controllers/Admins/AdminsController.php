@@ -49,6 +49,13 @@ class AdminsController extends Controller
     }
 
     public function storeAdmins (Request $request){
+        Request()->validate([
+        'name' => 'required|string',
+        'email' => 'required|string',
+        'password' => 'required|max:40',
+        
+    ]);
+
         $storeAdmins = Admin::Create([
             "name"=> $request->name,
             "email"=> $request->email,
@@ -63,6 +70,43 @@ class AdminsController extends Controller
 
     }
 
+    ///orders
+    public function displayAllOrders (){
+        $allOrders = Order::select()->orderBy('id' , 'desc')->get();
+        
+        return view('admins.allorders' , compact('allOrders'));
+    }
+
+    public function editOrders ($id){
+        $order = Order::find($id);
+        
+        return view('admins.editorders' , compact('order'));
+    }
+
+    public function UpdateOrders (Request $request ,$id){
+        
+        $order = Order::find($id);
+        $order ->update ($request->all());
+        if($order){
+
+            return Redirect::route('all.orders')->with(['update'=> "order status updated succeffully"]);
+
+        }
+       
+    }
+
+
+    public function deleteOrders ($id){
+        
+        $order = Order::find($id);
+        $order ->delete ();
+        if($order){
+
+            return Redirect::route('all.orders')->with(['delete'=> "order deleted succeffully"]);
+
+        }
+       
+    }
     
 
     

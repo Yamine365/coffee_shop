@@ -85,6 +85,12 @@ Route::group(['prefix' => 'admin' , 'middleware' => 'auth:admin'],function(){
     Route::post('create-admins', [AdminsController::class, 'storeAdmins'])->name('store.admins');
 
 
+    //orders
+    Route::get('all-orders', [AdminsController::class, 'displayAllOrders'])->name('all.orders');
+    Route::get('edit-order/{id}', [AdminsController::class, 'editOrders'])->name('edit.order');
+    Route::post('edit-order/{id}', [AdminsController::class, 'UpdateOrders'])->name('update.order');
+    Route::get('delete-order/{id}', [AdminsController::class, 'deleteOrders'])->name('delete.order');
+
     
 });
 
